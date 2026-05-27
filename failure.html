@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Failed | E-Commerce Demo</title>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GYMSTORE2026"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-GYMSTORE2026');
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary-text: #ffffff;
+            --secondary-text: #94a3b8;
+            --error-red: #ef4444;
+            --accent-glow: rgba(239, 68, 68, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: radial-gradient(circle at 50% 15%, rgba(239, 68, 68, 0.08) 0%, transparent 50%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px 30px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .error-badge {
+            width: 80px;
+            height: 80px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid var(--error-red);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px auto;
+            color: var(--error-red);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        .error-badge svg {
+            width: 40px;
+            height: 40px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--secondary-text);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .error-msg-box {
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 12px;
+            background: rgba(239, 68, 68, 0.05);
+            padding: 15px;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+            color: #fca5a5;
+        }
+
+        .btn-retry {
+            width: 100%;
+            background: var(--error-red);
+            border: none;
+            color: var(--primary-text);
+            padding: 14px;
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.3s, transform 0.2s;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-retry:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="error-badge">
+            <svg viewBox="0 0 24 24">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </div>
+
+        <h1>Payment Failed</h1>
+        <p class="subtitle">The transaction could not be processed, was canceled, or the signature verification failed.</p>
+
+        <div class="error-msg-box" id="error-message">
+            Reason: Payment was cancelled by the user.
+        </div>
+
+        <a href="/checkout.html" class="btn-retry">Return to Checkout</a>
+    </div>
+
+    <script>
+        // Extract parameter
+        const params = new URLSearchParams(window.location.search);
+        const error = params.get('error') || 'Payment was cancelled by the user.';
+        if (error) {
+            document.getElementById('error-message').textContent = `Reason: ${error}`;
+        }
+
+        // Google Analytics payment_failure tracking
+        if (typeof gtag === 'function') {
+            gtag('event', 'payment_failure', {
+                error_message: error
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Store Management</title>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GYMSTORE2026"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-GYMSTORE2026');
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            height: auto;
+            padding: 40px 20px;
+            display: block;
+        }
+
+        .container {
+            width: 1400px;
+            max-width: 95%;
+            margin: 0 auto;
+        }
+
+        .logout-btn {
+            background-color: #f44336;
+            margin-bottom: 20px;
+            width: auto;
+            padding: 10px 20px;
+            float: right;
+        }
+
+        .logout-btn:hover {
+            background-color: #d32f2f;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #444;
+            border-radius: 4px;
+        }
+
+        .product-list {
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        .product-list h3 {
+            color: #ffcc00;
+            margin-top: 15px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 5px;
+        }
+
+        .product-list ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .product-list li {
+            padding: 5px 0;
+            border-bottom: 1px dashed #444;
+        }
+
+        /* New Views */
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        /* Product Grid styles */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .category-item {
+            border: 1px solid #ccc;
+            padding: 30px 10px;
+            text-align: center;
+            cursor: pointer;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+            background: white;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card .img-placeholder {
+            height: 150px;
+            background: #eaeaea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+        }
+
+        nav {
+            background-color: #333;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        nav .nav-links {
+            display: flex;
+        }
+
+        nav a {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav a:hover,
+        .dropdown:hover .dropbtn {
+            background-color: #555;
+            color: white;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown .dropbtn {
+            font-size: 15px;
+            border: none;
+            outline: none;
+            color: white;
+            padding: 14px 20px;
+            background-color: inherit;
+            font-family: inherit;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #2c3e50;
+            min-width: 140px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            right: 0;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .dropdown-content button {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+            background: none;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            margin: 0;
+            border-radius: 0;
+        }
+
+        .dropdown-content button:hover {
+            background-color: #e74c3c;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Gym Store Management</h1>
+
+        <nav>
+            <div class="nav-links">
+                <a href="#" onclick="switchView('view-home')">Home</a>
+                <a href="#" onclick="switchView('view-wishlist')">Wishlist</a>
+                <a href="#" onclick="switchView('view-cart')">Cart 🛒</a>
+            </div>
+            <div class="dropdown">
+                <button class="dropbtn" onclick="switchView('view-settings')">Profile/Settings 👤</button>
+            </div>
+        </nav>
+
+        <!-- VIEW: HOME -->
+        <div id="view-home" class="view active">
+            <h2>Browse Categories</h2>
+            <div class="category-grid">
+                <div class="category-item" onclick="openCategory('Gym Equipment')">Gym Equipment</div>
+                <div class="category-item" onclick="openCategory('Mens Clothing')">Men's Clothing</div>
+                <div class="category-item" onclick="openCategory('Womens Clothing')">Women's Clothing</div>
+                <div class="category-item" onclick="openCategory('Gym Supplements and Multivitamins')">Supplements</div>
+            </div>
+
+            <h2>Featured Products</h2>
+            <div class="product-grid" id="featured-products-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- VIEW: SEARCH RESULTS / CATEGORY -->
+        <div id="view-search" class="view">
+            <h2 id="search-title">Search Results</h2>
+            <div style="display: flex; gap: 20px;">
+                <!-- Sidebar -->
+                <div style="flex: 1; border: 1px solid #ccc; padding: 10px; height: max-content;">
+                    <h3>Filter</h3>
+                    <label for="maxPrice"><strong>Price: Rs. 0 - Rs. <span
+                                id="priceVal">50000</span></strong></label><br>
+                    <input type="range" id="maxPrice" min="0" max="50000" value="50000" step="500"
+                        style="width: 100%; margin-top: 10px;"
+                        oninput="document.getElementById('priceVal').innerText = this.value; applyFilters()">
+                    <div
+                        style="display: flex; justify-content: space-between; font-size: 12px; color: #7f8c8d; margin-top: 5px;">
+                        <span>Minimum: 0</span>
+                        <span>Maximum: 50000</span>
+                    </div>
+                </div>
+                <!-- Main Grid -->
+                <div style="flex: 3;">
+                    <input type="text" placeholder="Search products - example"
+                        style="width: 100%; margin-bottom: 15px; padding: 10px;">
+                    <div class="product-grid" id="category-products-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: PRODUCT DETAILS -->
+        <div id="view-details" class="view">
+            <p><a href="#" onclick="switchView('view-home')">Home</a> > Category > Product Name</p>
+            <div style="display: flex; gap: 30px;">
+                <div style="flex: 1;">
+                    <div class="img-placeholder" id="detail-img"
+                        style="height: 300px; background: #eaeaea; background-size: contain; background-repeat: no-repeat; background-position: center; border: 1px solid #ccc;">
+                    </div>
+                </div>
+                <div style="flex: 1;">
+                    <h2 id="detail-title">Product Name</h2>
+                    <h3 id="detail-price">Rs. 99.99</h3>
+                    <p id="detail-desc">Short product description goes here.</p>
+                    <div style="margin-top: 30px; display: flex; gap: 10px;">
+                        <button id="detail-wish-btn" style="background-color: #7f8c8d; width: 45%;">Add to
+                            Wishlist</button>
+                        <button id="detail-cart-btn" style="background-color: #2c3e50; width: 45%;">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: WISHLIST -->
+        <div id="view-wishlist" class="view">
+            <h2>Your Wishlist</h2>
+            <div id="wishlistList" class="product-list">
+                <!-- Vertical list from standard layout -->
+            </div>
+        </div>
+
+        <!-- VIEW: CART -->
+        <div id="view-cart" class="view">
+            <h2>Your Shopping Cart</h2>
+            <div style="background: #fdfefe; border: 1px solid #ecf0f1; padding: 15px;">
+                <div
+                    style="display: flex; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 10px; margin-bottom: 10px;">
+                    <div style="flex: 2;">Items</div>
+                    <div style="flex: 1; text-align: center;">Price</div>
+                    <div style="flex: 1; text-align: right;">Total</div>
+                </div>
+                <div id="cartList" class="product-list"></div>
+                <div style="text-align: right; margin-top: 20px; font-weight: bold; font-size: 1.2em;">Total Cost: Rs.
+                    <span id="cart-total-price">0.00</span>
+                </div>
+                <button id="checkout-trigger-btn"
+                    style="margin-top: 15px; background-color: #27ae60; width: 100%;">Proceed to
+                    Checkout</button>
+            </div>
+
+            <h2 style="margin-top: 40px;">Your Approved Orders</h2>
+            <div id="orderList" class="product-list"></div>
+        </div>
+
+        <!-- VIEW: SETTINGS -->
+        <div id="view-settings" class="view">
+            <h2>Settings</h2>
+            <div style="display: flex; gap: 20px;">
+                <!-- Sidebar -->
+                <div style="flex: 1; border: 1px solid #ccc; padding: 10px; height: max-content;">
+                    <p><strong>Username</strong></p>
+                    <p>Email</p>
+                    <p>Phone Number</p>
+                    <p>Address</p>
+                </div>
+                <!-- Main Form -->
+                <div style="flex: 2; padding-left: 20px;">
+                    <h3>Profile details</h3>
+                    <label style="font-size: 14px; color: #555;">Username</label>
+                    <input type="text" id="profileUsername" value="Loading..." disabled>
+
+                    <label style="font-size: 14px; color: #555;">Email</label>
+                    <input type="email" id="profileEmail" value="Loading..." disabled>
+
+                    <label style="font-size: 14px; color: #555;">Phone Number</label>
+                    <input type="tel" id="profilePhone" value="" disabled placeholder="Enter your phone number">
+
+                    <label style="font-size: 14px; color: #555;">Address</label>
+                    <input type="text" id="profileAddress" value="" disabled placeholder="Enter your delivery address">
+
+                    <button id="editProfileBtn" onclick="toggleEditProfile()"
+                        style="width: auto; background-color: #7f8c8d; margin-top: 15px;">Edit Profile</button>
+
+                    <button id="logout-btn"
+                        style="background-color: #e74c3c; width: auto; float: right; margin-top: 20px;">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="store.js?ver=6"></script>
+</body>
+
+</html>

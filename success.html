@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful | E-Commerce Demo</title>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GYMSTORE2026"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-GYMSTORE2026');
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary-text: #ffffff;
+            --secondary-text: #94a3b8;
+            --esewa-green: #60bb46;
+            --accent-glow: rgba(96, 187, 70, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: radial-gradient(circle at 50% 15%, rgba(96, 187, 70, 0.08) 0%, transparent 50%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px 30px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-badge {
+            width: 80px;
+            height: 80px;
+            background: rgba(96, 187, 70, 0.1);
+            border: 2px solid var(--esewa-green);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px auto;
+            color: var(--esewa-green);
+            box-shadow: 0 0 30px var(--accent-glow);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 20px rgba(96, 187, 70, 0.1); }
+            50% { box-shadow: 0 0 35px rgba(96, 187, 70, 0.3); }
+            100% { box-shadow: 0 0 20px rgba(96, 187, 70, 0.1); }
+        }
+
+        .success-badge svg {
+            width: 40px;
+            height: 40px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 3.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--secondary-text);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        .details-list {
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            background: rgba(0, 0, 0, 0.15);
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .details-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .details-row:last-child {
+            margin-bottom: 0;
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .details-label {
+            color: var(--secondary-text);
+        }
+
+        .details-value {
+            color: var(--primary-text);
+            font-family: monospace;
+            font-size: 1rem;
+        }
+
+        .details-row:last-child .details-value {
+            color: var(--esewa-green);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        .btn-home {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            color: var(--primary-text);
+            padding: 14px;
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-home:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="success-badge">
+            <svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+
+        <h1>Payment Successful!</h1>
+        <p class="subtitle">Thank you for your purchase. Your payment signature has been verified.</p>
+
+        <div class="details-list">
+            <div class="details-row">
+                <span class="details-label">Transaction UUID</span>
+                <span class="details-value" id="txn-uuid">-</span>
+            </div>
+            <div class="details-row">
+                <span class="details-label">eSewa Reference Code</span>
+                <span class="details-value" id="esewa-ref">-</span>
+            </div>
+            <div class="details-row">
+                <span class="details-label">Amount Paid</span>
+                <span class="details-value" id="paid-amount">Rs. 0.00</span>
+            </div>
+        </div>
+
+        <a href="/checkout.html" class="btn-home">Shop Again / Return to Checkout</a>
+    </div>
+
+    <script>
+        // Extract parameters from URL
+        const params = new URLSearchParams(window.location.search);
+        document.getElementById('txn-uuid').textContent = params.get('uuid') || 'N/A';
+        document.getElementById('esewa-ref').textContent = params.get('ref') || 'N/A';
+        
+        const amount = params.get('amount');
+        if (amount) {
+            document.getElementById('paid-amount').textContent = `Rs. ${parseFloat(amount).toFixed(2)}`;
+        } else {
+            document.getElementById('paid-amount').textContent = 'Rs. 0.00';
+        }
+
+        // Google Analytics purchase event tracking
+        if (typeof gtag === 'function' && amount) {
+            gtag('event', 'purchase', {
+                transaction_id: params.get('uuid'),
+                value: parseFloat(amount) || 0,
+                currency: 'NPR',
+                tax: 0.00,
+                shipping: 0.00,
+                reference_code: params.get('ref')
+            });
+        }
+    </script>
+</body>
+</html>
